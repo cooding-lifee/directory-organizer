@@ -9,15 +9,20 @@ if os.getcwd() == "/Users/anikdas/MYSPACE/Messy":
         if i.startswith('.'):
             continue
         else:
-            if os.path.isdir(i):
-                what = 'directory'
-                ext = "NA"
-            elif os.path.isfile(i):
-                what = 'file'
+            if os.path.isfile(i):
                 ext = os.path.splitext(i)[1]
-            else:
-                what = 'neither a directory or a file'
-            print(f"{i} -> {what} -> {ext}")
+                if ext == '':
+                    ext = 'no_extension'
+                if ext in types:
+                    continue
+                else:
+                    types.append(ext)
+
+print(types)
+
+
+
+
 
 
 
